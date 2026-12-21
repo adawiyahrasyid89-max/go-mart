@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4511e">
+<title>GO MART — Belanja Mudah, Hidup Lebih Praktis</title>
+<style>
+:root{--orange:#145a3a;--deep:#0b4229;--cream:#eaf3ee;--ink:#242424;--muted:#777;--line:#eee}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#f6f7f9;color:var(--ink)}
+header{background:linear-gradient(110deg,#145a3a,#0b4229);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 3px 14px #0002}
+.top{max-width:1180px;margin:auto;padding:15px 20px;display:flex;align-items:center;gap:22px}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1px;white-space:nowrap}.logo span{color:#d9eee1}
+.tag{font-size:11px;opacity:.9;margin-top:2px}.location{font-size:13px;white-space:nowrap}
+.search{flex:1;display:flex;background:#fff;border-radius:24px;overflow:hidden}.search input{border:0;padding:13px 16px;outline:0;width:100%;font-size:14px}.search button{border:0;background:#fff;color:var(--orange);padding:0 17px;font-size:19px;cursor:pointer}
+.cartbtn{background:#fff;color:var(--orange);border:0;border-radius:22px;padding:11px 16px;font-weight:800;cursor:pointer;white-space:nowrap}
+.adminbtn{background:#d9eee1;color:#103b27;border:0;border-radius:22px;padding:11px 14px;font-weight:800;cursor:pointer;white-space:nowrap}
+.admin-panel{display:none;background:#fff;border:1px solid #dce8df;border-radius:16px;padding:18px;margin:18px 0;box-shadow:0 5px 20px #0000000a}.admin-panel.show{display:block}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-panel input,.admin-panel select{width:100%;padding:11px;border:1px solid #ccd8d0;border-radius:8px;margin-top:5px}.admin-panel label{font-size:12px;font-weight:700}.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.admin-actions button,.edit-product button{border:0;border-radius:8px;padding:10px 13px;font-weight:800;cursor:pointer}.save-btn{background:#145a3a;color:white}.cancel-btn{background:#edf2ee;color:#333}.admin-list{display:grid;gap:8px;margin-top:15px}.edit-product{display:flex;align-items:center;gap:10px;border:1px solid #eee;border-radius:9px;padding:9px}.edit-product img{width:48px;height:48px;object-fit:cover;border-radius:7px}.edit-product span{flex:1;font-size:13px}.edit-product button{background:#eaf3ee;color:#145a3a}.photo img{width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){.admin-grid{grid-template-columns:1fr}.edit-product{align-items:flex-start}.edit-product span{min-width:0}}
+main{max-width:1180px;margin:22px auto;padding:0 18px}
+.hero{border-radius:18px;padding:36px 38px;background:linear-gradient(110deg,#145a3a,#0b4229 60%,#28764f);color:#fff;display:flex;align-items:center;justify-content:space-between;overflow:hidden;min-height:210px}
+.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 10px;max-width:550px}.hero p{margin:0 0 18px;font-size:15px}.hero .pill{display:inline-block;background:#d9eee1;color:#103b27;border-radius:30px;padding:9px 15px;font-weight:800;font-size:13px}.hero-art{font-size:100px;filter:drop-shadow(0 8px 5px #8c2b1644)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:26px 2px 13px}.section-head h2{font-size:20px;margin:0}.hint{font-size:12px;color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.cat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 8px;text-align:center;cursor:pointer;font-size:13px;font-weight:700}.cat .emoji{font-size:28px;display:block;margin-bottom:7px}.cat.active{border:2px solid var(--orange);background:var(--cream);color:var(--deep)}
+.toolbar{display:flex;gap:10px;align-items:center;margin:12px 0}.toolbar select{border:1px solid #ddd;border-radius:9px;padding:9px;background:#fff;color:#444}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.product{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}.photo{height:145px;display:grid;place-items:center;background:linear-gradient(145deg,#fff8f2,#f2f4f7);font-size:66px}.product-info{padding:12px}.product h3{font-size:14px;margin:0 0 7px;min-height:34px}.price{font-size:17px;color:#145a3a;font-weight:900}.unit{font-size:11px;color:#888;margin-top:3px}.add{width:100%;border:0;border-radius:9px;background:var(--orange);color:white;font-weight:800;padding:10px;margin-top:11px;cursor:pointer}.add:hover{background:var(--deep)}
+.empty{grid-column:1/-1;background:#fff;padding:35px;text-align:center;border-radius:14px;color:#777}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.benefit{background:#fff;border-radius:12px;padding:15px;text-align:center;font-size:13px}.benefit b{display:block;margin-bottom:4px;color:var(--deep)}
+footer{text-align:center;padding:28px 15px;color:#777;font-size:12px}
+.overlay{display:none;position:fixed;inset:0;background:#0007;z-index:10;justify-content:flex-end}.overlay.show{display:flex}.drawer{background:#fff;width:min(440px,100%);height:100%;padding:20px;overflow:auto;box-shadow:-5px 0 20px #0002}.drawer-head{display:flex;justify-content:space-between;align-items:center}.drawer h2{margin:0}.close{border:0;background:#f2f2f2;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}.cart-row{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:13px 0}.cart-emoji{font-size:30px}.cart-detail{flex:1}.cart-detail b{display:block;font-size:13px}.cart-detail small{color:var(--muted)}.qty{display:flex;align-items:center;gap:8px}.qty button{border:0;background:var(--cream);color:var(--deep);width:27px;height:27px;border-radius:7px;font-weight:900;cursor:pointer}.total{display:flex;justify-content:space-between;font-weight:900;font-size:18px;margin:20px 0}.checkout{width:100%;border:0;background:#145a3a;color:#fff;padding:14px;border-radius:10px;font-weight:900;font-size:15px;cursor:pointer}.note{font-size:11px;color:#888;line-height:1.5;margin-top:12px}.age-panel{background:#fff;border-radius:16px;padding:22px;width:min(460px,calc(100% - 28px));max-height:90vh;overflow:auto;box-shadow:0 15px 50px #0004}.age-overlay{display:none;position:fixed;inset:0;background:#0008;z-index:30;align-items:center;justify-content:center;padding:14px}.age-overlay.show{display:flex}.age-panel h2{margin:0 0 8px;color:#145a3a}.age-panel p{font-size:13px;line-height:1.5;color:#555}.age-panel label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}.age-panel input,.age-panel select{width:100%;padding:11px;border:1px solid #ccd8d0;border-radius:8px}.age-actions{display:flex;gap:8px;margin-top:16px}.age-actions button{flex:1;padding:12px;border:0;border-radius:9px;font-weight:800;cursor:pointer}.age-continue{background:#145a3a;color:#fff}.age-cancel{background:#edf2ee;color:#333}.age-check{display:flex!important;gap:9px;align-items:flex-start;font-weight:500!important;line-height:1.4}.age-check input{width:auto;margin-top:2px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:11px 17px;border-radius:25px;display:none;z-index:20;font-size:13px}
+@media(max-width:760px){.top{flex-wrap:wrap;gap:10px;padding:12px}.logo{font-size:23px}.location{margin-left:auto}.search{order:3;flex-basis:100%}.hero{padding:26px 22px;min-height:175px}.hero-art{font-size:65px}.categories{grid-template-columns:repeat(3,1fr);gap:8px}.products{grid-template-columns:repeat(2,1fr);gap:10px}.photo{height:120px;font-size:54px}.benefits{grid-template-columns:1fr}.hint{display:none}}
+</style>
+</head>
+<body>
+<header><div class="top">
+ <div><div class="logo">🛒 GO <span>MART</span></div><div class="tag">Belanja Mudah, Hidup Lebih Praktis</div></div>
+ <div class="location">📍 Popayato ▾</div>
+ <div class="search"><input id="search" placeholder="Cari beras, telur, minyak, sabun..." oninput="renderProducts()"><button onclick="renderProducts()">⌕</button></div>
+ <button class="adminbtn" onclick="openAdmin()">⚙️ Admin</button>
+ <button class="cartbtn" onclick="openCart()">🛒 Keranjang <span id="cartCount">0</span></button>
+</div></header>
+<main>
+ <section class="hero"><div><h1>Belanja kebutuhan harian jadi lebih mudah!</h1><p>Pilih barang kebutuhanmu. Pesan dari rumah, praktis untuk warga Popayato.</p><span class="pill">🧡 Belanja praktis, dukung usaha lokal</span></div><div class="hero-art">🛍️</div></section>
+ <section class="admin-panel" id="adminPanel">
+  <div class="drawer-head"><h2>⚙️ Kelola Produk</h2><button class="close" onclick="closeAdmin()">×</button></div>
+  <p class="note">Admin dapat menambah produk, mengganti foto dan harga, serta menghapus produk. Data tersimpan di browser/perangkat ini. Foto maksimal 2 MB.</p>
+  <div id="adminLogin">
+   <label>Kata sandi admin</label><input id="adminPassword" type="password" placeholder="Masukkan kata sandi">
+   <div class="admin-actions"><button class="save-btn" onclick="loginAdmin()">Masuk</button></div>
+  </div>
+  <div id="adminEditor" style="display:none">
+   <div class="admin-grid">
+    <label>Nama produk<input id="adminName" placeholder="Contoh: Beras 5 kg"></label>
+    <label>Kategori<select id="adminCat"></select></label>
+    <label>Harga (Rp)<input id="adminPrice" type="number" min="0" step="500" placeholder="Contoh: 68000"></label>
+    <label>Satuan<input id="adminUnit" placeholder="Contoh: per bungkus"></label>
+    <label>Foto produk<input id="adminPhoto" type="file" accept="image/*" onchange="previewAdminPhoto(event)"></label>
+    <label>Emoji jika tanpa foto<input id="adminEmoji" maxlength="5" value="🛍️"></label>
+   </div>
+   <img id="adminPreview" alt="Pratinjau foto produk" style="display:none;width:100px;height:100px;object-fit:cover;border-radius:9px;margin-top:10px">
+   <div class="admin-actions"><button class="save-btn" onclick="saveProduct()">Simpan produk</button><button class="cancel-btn" onclick="resetAdminForm()">Kosongkan form</button><button class="cancel-btn" onclick="logoutAdmin()">Keluar admin</button></div>
+   <h3>Daftar produk</h3><div class="admin-list" id="adminList"></div>
+  </div>
+ </section>
+ <div class="section-head"><h2>Kategori pilihan</h2><span class="hint">Pilih kategori untuk melihat produk</span></div>
+ <section class="categories" id="categories"></section>
+ <div class="section-head"><h2 id="productHeading">Produk pilihan</h2><span class="hint">Harga contoh — dapat diubah oleh admin</span></div>
+ <div class="toolbar"><select id="sort" onchange="renderProducts()"><option value="default">Urutkan: Rekomendasi</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option></select></div>
+ <section class="products" id="products"></section>
+ <section class="benefits"><div class="benefit">🚚<b>Pengantaran lokal</b>Antar ke rumah sesuai kesepakatan</div><div class="benefit">💬<b>Pemesanan WhatsApp</b>Konfirmasi langsung dengan penjual</div><div class="benefit">🏪<b>Dukung toko lokal</b>Belanja kebutuhan dari sekitar Popayato</div></section>
+</main>
+<footer>© 2026 GO MART · Popayato, Pohuwato · Belanja Mudah, Hidup Lebih Praktis</footer>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><aside class="drawer">
+ <div class="drawer-head"><h2>Keranjang belanja</h2><button class="close" onclick="closeCart()">×</button></div>
+ <div id="cartItems"></div><div class="total"><span>Total sementara</span><span id="total">Rp0</span></div>
+ <label style="font-size:13px;font-weight:700">Nama pemesan</label><input id="buyer" placeholder="Nama kamu" style="width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;margin:6px 0 12px">
+ <label style="font-size:13px;font-weight:700">Alamat pengantaran</label><textarea id="address" placeholder="Desa, dusun, patokan rumah..." style="width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;margin:6px 0 12px;min-height:75px"></textarea>
+ <button class="checkout" onclick="checkout()">Pesan melalui WhatsApp</button>
+ <p class="note">Catatan: Ini versi awal katalog dan keranjang. Harga serta stok masih contoh. Nomor WhatsApp toko sudah diatur. Nomor WhatsApp: 0851-7522-9219. Produk tembakau wajib diverifikasi petugas saat serah terima.</p>
+</aside></div><div class="age-overlay" id="ageOverlay">
+ <section class="age-panel" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+  <h2 id="ageTitle">🔞 Verifikasi pembelian produk tembakau</h2>
+  <p>GO MART menerapkan pemeriksaan usia untuk mencegah pembelian oleh anak di bawah umur. Pembelian hanya dapat dilanjutkan oleh orang yang berusia <b>21 tahun atau lebih</b>.</p>
+  <label for="birthDate">Tanggal lahir</label>
+  <input type="date" id="birthDate" max="">
+  <label for="idType">Identitas yang akan ditunjukkan kepada petugas</label>
+  <select id="idType"><option value="">Pilih jenis identitas</option><option>KTP</option><option>Paspor</option><option>SIM</option></select>
+  <label class="age-check"><input type="checkbox" id="idReady"> Saya bersedia menunjukkan identitas asli yang memuat foto dan tanggal lahir kepada petugas GO MART saat verifikasi/penerimaan pesanan.</label>
+  <p><b>Privasi:</b> Website ini tidak meminta foto KTP, NIK, atau menyimpan nomor identitas. Petugas harus mencocokkan identitas asli sebelum menyerahkan produk. Jika usia tidak dapat dipastikan, produk tembakau tidak akan diserahkan.</p>
+  <div class="age-actions"><button class="age-cancel" onclick="closeAge()">Batal</button><button class="age-continue" onclick="confirmAge()">Lanjutkan verifikasi</button></div>
+ </section>
+</div><div class="toast" id="toast"></div>
+<script>
+let products=[
+{id:1,name:"Beras Premium 5 kg",cat:"Sembako",price:68000,emoji:"🍚",unit:"per karung"},
+{id:2,name:"Gula Pasir 1 kg",cat:"Sembako",price:18000,emoji:"🧂",unit:"per bungkus"},
+{id:3,name:"Minyak Goreng 1 L",cat:"Minyak & Bumbu",price:19000,emoji:"🫗",unit:"per pouch"},
+{id:4,name:"Telur Ayam 1 kg",cat:"Sembako",price:30000,emoji:"🥚",unit:"per kg"},
+{id:5,name:"Mi Instan",cat:"Makanan Ringan",price:3500,emoji:"🍜",unit:"per bungkus"},
+{id:6,name:"Air Mineral 600 ml",cat:"Minuman",price:4000,emoji:"💧",unit:"per botol"},
+{id:7,name:"Kopi Sachet",cat:"Minuman",price:2000,emoji:"☕",unit:"per sachet"},
+{id:8,name:"Sabun Mandi",cat:"Perawatan Diri",price:5000,emoji:"🧼",unit:"per batang"},
+{id:9,name:"Deterjen  dll 800 g",cat:"Rumah Tangga",price:17000,emoji:"🫧",unit:"per bungkus"},
+{id:10,name:"Bawang Merah 250 g",cat:"Buah & Sayur",price:12000,emoji:"🧅",unit:"per 250 gram"},
+{id:11,name:"Cabai Rawit 250 g",cat:"Buah & Sayur",price:15000,emoji:"🌶️",unit:"per 250 gram"},
+{id:12,name:"Pisang",cat:"Buah & Sayur",price:10000,emoji:"🍌",unit:"per sisir"},
+{id:13,name:"Produk rokok (konfirmasi merek di toko)",cat:"Produk Tembakau",price:0,emoji:"🔞",unit:"harga dikonfirmasi penjual",tobacco:true}
+];
+const cats=[["Semua","🛒"],["Sembako","🍚"],["Buah & Sayur","🥬"],["Minyak & Bumbu","🫗"],["Makanan Ringan","🍜"],["Minuman","🥤"],["Perawatan Diri","🧼"],["Rumah Tangga","🧺"],["Produk Tembakau","🔞"]];
+let active="Semua",cart={};
+const defaultProducts=products.map(p=>({...p}));
+try { const saved=localStorage.getItem("gomart_products"); if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed))products=parsed;} } catch(e) { console.warn("Data produk tersimpan tidak dapat dibaca",e); }
+const ADMIN_PASSWORD="gomart2026"; // Ganti kata sandi ini sebelum website dipublikasikan.
+let adminLoggedIn=false,editingProductId=null,adminPhotoData="";
+function persistProducts(){localStorage.setItem("gomart_products",JSON.stringify(products));}
+function openAdmin(){document.getElementById("adminPanel").classList.add("show");document.getElementById("adminPanel").scrollIntoView({behavior:"smooth",block:"start"});}
+function closeAdmin(){document.getElementById("adminPanel").classList.remove("show");}
+function loginAdmin(){if(document.getElementById("adminPassword").value!==ADMIN_PASSWORD){toast("Kata sandi admin salah");return;}adminLoggedIn=true;document.getElementById("adminLogin").style.display="none";document.getElementById("adminEditor").style.display="block";document.getElementById("adminCat").innerHTML=cats.filter(x=>x[0]!=="Semua"&&x[0]!=="Produk Tembakau").map(x=>`<option>${x[0]}</option>`).join("");renderAdminList();}
+function logoutAdmin(){adminLoggedIn=false;document.getElementById("adminLogin").style.display="block";document.getElementById("adminEditor").style.display="none";document.getElementById("adminPassword").value="";}
+function previewAdminPhoto(event){const file=event.target.files[0];if(!file)return;if(!file.type.startsWith("image/"))return toast("Pilih file gambar");if(file.size>2*1024*1024){event.target.value="";return toast("Ukuran foto maksimal 2 MB");}const reader=new FileReader();reader.onload=()=>{adminPhotoData=reader.result;const img=document.getElementById("adminPreview");img.src=adminPhotoData;img.style.display="block";};reader.readAsDataURL(file);}
+function resetAdminForm(){editingProductId=null;adminPhotoData="";["adminName","adminPrice","adminUnit"].forEach(id=>document.getElementById(id).value="");document.getElementById("adminEmoji").value="🛍️";document.getElementById("adminPhoto").value="";document.getElementById("adminPreview").style.display="none";}
+function saveProduct(){if(!adminLoggedIn)return;const name=document.getElementById("adminName").value.trim(),cat=document.getElementById("adminCat").value,price=Number(document.getElementById("adminPrice").value),unit=document.getElementById("adminUnit").value.trim();if(!name||!cat||!Number.isFinite(price)||price<0||!unit)return toast("Lengkapi nama, kategori, harga, dan satuan");let item=products.find(p=>p.id===editingProductId);if(!item){item={id:Date.now()};products.push(item);}Object.assign(item,{name,cat,price,unit,emoji:document.getElementById("adminEmoji").value||"🛍️",tobacco:false});if(adminPhotoData)item.photo=adminPhotoData;persistProducts();resetAdminForm();renderProducts();renderAdminList();toast("Produk berhasil disimpan");}
+function editProduct(id){const p=products.find(x=>x.id===id);if(!p||p.tobacco)return;editingProductId=id;document.getElementById("adminName").value=p.name;document.getElementById("adminCat").value=p.cat;document.getElementById("adminPrice").value=p.price;document.getElementById("adminUnit").value=p.unit||"";document.getElementById("adminEmoji").value=p.emoji||"🛍️";adminPhotoData=p.photo||"";const img=document.getElementById("adminPreview");if(adminPhotoData){img.src=adminPhotoData;img.style.display="block";}else img.style.display="none";document.getElementById("adminPanel").scrollIntoView({behavior:"smooth"});}
+function deleteProduct(id){const p=products.find(x=>x.id===id);if(!p||p.tobacco)return;if(!confirm("Hapus produk "+p.name+"?"))return;products=products.filter(x=>x.id!==id);delete cart[id];persistProducts();renderProducts();renderAdminList();updateCount();toast("Produk dihapus");}
+function renderAdminList(){document.getElementById("adminList").innerHTML=products.filter(p=>!p.tobacco).map(p=>`<div class="edit-product">${p.photo?`<img src="${p.photo}" alt="">`:`<span style="font-size:25px;flex:0">${p.emoji||"🛍️"}</span>`}<span><b>${p.name}</b><br>${rupiah(p.price)}</span><button onclick="editProduct(${p.id})">Edit</button><button onclick="deleteProduct(${p.id})">Hapus</button></div>`).join("")||"<p>Belum ada produk.</p>";}
+
+const rupiah=n=>"Rp"+n.toLocaleString("id-ID");
+function renderCats(){document.getElementById("categories").innerHTML=cats.map(([c,e])=>`<button class="cat ${active===c?'active':''}" onclick="setCat('${c}')"><span class="emoji">${e}</span>${c}</button>`).join("")}
+function setCat(c){active=c;renderCats();renderProducts()}
+function renderProducts(){let q=document.getElementById("search").value.toLowerCase();let list=products.filter(p=>(active==="Semua"||p.cat===active)&&(p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));let s=document.getElementById("sort").value;if(s==="low")list.sort((a,b)=>a.price-b.price);if(s==="high")list.sort((a,b)=>b.price-a.price);document.getElementById("productHeading").textContent=active==="Semua"?"Produk pilihan":active;document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="product"><div class="photo">${p.photo?`<img src="${p.photo}" alt="${p.name}">`:p.emoji}</div><div class="product-info"><h3>${p.name}</h3><div class="price">${rupiah(p.price)}</div><div class="unit">${p.unit}</div><button class="add" onclick="add(${p.id})">＋ Tambah ke keranjang</button></div></article>`).join(""):'<div class="empty">Produk tidak ditemukan. Coba kata pencarian lain.</div>'}
+let pendingTobaccoId=null;
+function add(id){let p=products.find(x=>x.id===id);if(p && p.tobacco){pendingTobaccoId=id;document.getElementById("ageOverlay").classList.add("show");return}cart[id]=(cart[id]||0)+1;updateCount();toast("Produk ditambahkan ke keranjang")}
+function closeAge(){pendingTobaccoId=null;document.getElementById("ageOverlay").classList.remove("show")}
+function confirmAge(){let dob=document.getElementById("birthDate").value;let idType=document.getElementById("idType").value;let ready=document.getElementById("idReady").checked;if(!dob||!idType||!ready)return toast("Lengkapi tanggal lahir dan konfirmasi identitas");let born=new Date(dob+"T00:00:00");let today=new Date();let age=today.getFullYear()-born.getFullYear();let beforeBirthday=(today.getMonth()<born.getMonth())||(today.getMonth()===born.getMonth()&&today.getDate()<born.getDate());if(beforeBirthday)age--;if(age<21){closeAge();toast("Maaf, pembelian produk tembakau hanya untuk usia 21 tahun ke atas");return}let id=pendingTobaccoId;closeAge();if(id){cart[id]=(cart[id]||0)+1;updateCount();toast("Konfirmasi awal berhasil. Identitas asli tetap diperiksa petugas.")}}
+function updateCount(){document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function openCart(){document.getElementById("overlay").classList.add("show");renderCart()}
+function closeCart(){document.getElementById("overlay").classList.remove("show")}
+function renderCart(){let entries=Object.entries(cart).filter(([id,q])=>q>0);document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="cart-row"><div class="cart-emoji">${p.emoji}</div><div class="cart-detail"><b>${p.name}</b><small>${rupiah(p.price)} × ${q}</small></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button>${q}<button onclick="changeQty(${id},1)">+</button></div></div>`}).join(""):'<div class="empty">Keranjang masih kosong.</div>';let sum=entries.reduce((a,[id,q])=>{let p=products.find(x=>x.id==id);return a+(p.tobacco?0:p.price*q)},0);document.getElementById("total").textContent=rupiah(sum)+(entries.some(([id])=>products.find(p=>p.id==id).tobacco)?" + harga produk tembakau dikonfirmasi":"")}
+function changeQty(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];updateCount();renderCart()}
+function checkout(){let entries=Object.entries(cart).filter(([id,q])=>q>0);if(!entries.length)return toast("Keranjang masih kosong");let name=document.getElementById("buyer").value.trim(),address=document.getElementById("address").value.trim();if(!name||!address)return toast("Isi nama dan alamat terlebih dahulu");let lines=entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return `- ${p.name} x${q} = ${p.tobacco?"Harga dikonfirmasi penjual":rupiah(p.price*q)}`});let sum=entries.reduce((a,[id,q])=>a+products.find(p=>p.id==id).price*q,0);if(entries.some(([id])=>products.find(p=>p.id==id).tobacco)){if(!confirm("Pesanan berisi produk tembakau. Penjual wajib memeriksa identitas asli dan memastikan usia minimal 21 tahun sebelum menyerahkan produk. Lanjutkan mengirim permintaan konfirmasi?"))return;}let msg=`Halo GO MART, saya ingin memesan:%0A${encodeURIComponent(lines.join("\n"))}%0A%0ATotal sementara: ${rupiah(sum)}%0ANama: ${encodeURIComponent(name)}%0AAlamat: ${encodeURIComponent(address)}%0A%0AMohon konfirmasi stok dan ongkir.`;const phone="6285175229219";if(!phone){toast("Nomor WhatsApp toko belum dipasang");alert("Untuk mengaktifkan pesanan WhatsApp, pemilik toko perlu memasukkan nomor WhatsApp pada kode website (variabel phone).");return}window.open(`https://wa.me/${phone}?text=${msg}`,"_blank")}
+function toast(t){let el=document.getElementById("toast");el.textContent=t;el.style.display="block";setTimeout(()=>el.style.display="none",2200)}
+renderCats();renderProducts();
+</script>
+</body></html>
